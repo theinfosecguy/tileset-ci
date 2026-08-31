@@ -2,6 +2,7 @@
   "name": "tileset-ci",
   "version": "0.1.0",
   "description": "Deterministic CI policy wrapper for 3D Tiles validation",
+  "private": true,
   "author": "Keshav Malik",
   "license": "Apache-2.0",
   "repository": {
@@ -22,12 +23,6 @@
   "bin": {
     "tileset-ci": "dist/src/cli.js"
   },
-  "files": [
-    "dist/src",
-    "docs/architecture.md",
-    "LICENSE",
-    "README.md"
-  ],
   "engines": {
     "node": ">=22"
   },
@@ -35,7 +30,6 @@
     "build": "tsc -p tsconfig.json && node scripts/set-bin-mode.js",
     "test": "npm run build && node --test dist/test/*.test.js",
     "check": "npm test && npm run repro",
-    "prepack": "npm run build",
     "repro": "npm run build && node scripts/check-reproducibility.js"
   },
   "dependencies": {

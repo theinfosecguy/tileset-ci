@@ -93,13 +93,15 @@ workflow pins it. JSON-only validation still loads the upstream package surface,
 so installation must complete successfully even when a particular native path
 is not exercised. The dependency graph is forced to `sharp` 0.35.0 because the
 upstream package's declared 0.32 range is affected by published libvips security
-advisories. Fixture and reproducibility tests exercise the overridden graph;
-content-format coverage remains an explicit requirement for any later release.
+advisories. The project remains source-only because npm does not propagate a
+library package's overrides into consuming projects. Fixture, reproducibility,
+and audit checks exercise the overridden root graph; upstream range resolution
+or dependency isolation is required before any npm publication.
 
 ## Deliberate non-goals
 
 The MVP accepts local `.json` tilesets only. It has no 3TZ or 3DTILES input,
 directory discovery, network access policy, concurrency layer, SARIF conversion,
-browser-based rendering, or performance benchmark. These are separate product
-decisions and are not required to prove deterministic validation and baseline
-gating.
+browser-based rendering, performance benchmark, or npm distribution. These are
+separate product decisions and are not required to prove deterministic
+validation and baseline gating.

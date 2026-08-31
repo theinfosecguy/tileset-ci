@@ -34,8 +34,12 @@ node dist/src/cli.js check fixtures/valid/tileset.json
 The package also declares a `tileset-ci` binary, so it can be linked locally
 with `npm link` when convenient.
 
-Release archives are built by `prepack` and restricted to the compiled CLI,
-README, license, and architecture note through the package `files` allowlist.
+This proof release is source-only and intentionally marked private in
+`package.json`; it is not published to npm. The official validator currently
+depends on `sharp` below 0.35.0. This repository's root-level override selects
+the patched version, but npm does not propagate library overrides into a
+consumer project. Clone the repository and use `npm ci` until the upstream
+dependency range is updated or the adapter can be packaged without that tree.
 
 ## Commands
 
@@ -91,7 +95,7 @@ help and version output are the only non-JSON command outputs.
 - stable finding order;
 - SHA-256 fingerprints over type, severity, path, message, and nested causes;
 - exact upstream dependency pin (`3d-tiles-validator` 0.6.1);
-- a tested `sharp` 0.35.0 security override for the upstream dependency tree;
+- a tested root-level `sharp` 0.35.0 override for the upstream dependency tree;
 - targets represented by normalized paths relative to the logical project root,
   so same-named files remain distinct without exposing absolute paths;
 - baseline references reduced to portable filenames;
@@ -104,6 +108,7 @@ Run the fixture-backed test suite and an independent byte-for-byte check:
 ```sh
 npm test
 npm run repro
+npm audit --audit-level=high
 ```
 
 The invalid fixture intentionally produces four upstream errors. The valid
@@ -113,9 +118,10 @@ fixture produces none.
 
 This version intentionally omits archive inputs, directory/glob mode, SARIF,
 remote resource fetching policy, browser or rendering benchmarks, and
-performance regression measurement. Upstream issue type strings are documented
-as unstable, so an upstream upgrade must be deliberate and existing baselines
-must be regenerated.
+performance regression measurement. It is also intentionally not distributed
+through npm while the upstream dependency range requires a repository-level
+override. Upstream issue type strings are documented as unstable, so an
+upstream upgrade must be deliberate and existing baselines must be regenerated.
 
 See [docs/architecture.md](docs/architecture.md) for design and trust-boundary
 details.
