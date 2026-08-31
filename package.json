@@ -1,0 +1,51 @@
+{
+  "name": "tileset-ci",
+  "version": "0.1.0",
+  "description": "Deterministic CI policy wrapper for 3D Tiles validation",
+  "author": "Keshav Malik",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theinfosecguy/tileset-ci.git"
+  },
+  "homepage": "https://github.com/theinfosecguy/tileset-ci#readme",
+  "bugs": {
+    "url": "https://github.com/theinfosecguy/tileset-ci/issues"
+  },
+  "keywords": [
+    "3d-tiles",
+    "cesium",
+    "ci",
+    "validation",
+    "regression-testing"
+  ],
+  "bin": {
+    "tileset-ci": "dist/src/cli.js"
+  },
+  "files": [
+    "dist/src",
+    "docs/architecture.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/set-bin-mode.js",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "check": "npm test && npm run repro",
+    "prepack": "npm run build",
+    "repro": "npm run build && node scripts/check-reproducibility.js"
+  },
+  "dependencies": {
+    "3d-tiles-validator": "0.6.1"
+  },
+  "overrides": {
+    "sharp": "0.35.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
